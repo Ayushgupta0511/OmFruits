@@ -228,15 +228,6 @@ Most day-to-day changes need only one of these:
 | Delivery time slots | `src/config/site.ts` |
 | Photos | `public/images/` (square WebP, under about 150 KB) |
 
-## Shop details
-
-| | |
-| --- | --- |
-| **Shop** | Om Fruits |
-| **Address** | Vile Parle East, Vile Parle, Mumbai |
-| **Hours** | 10 AM – 9 PM |
-| **Owners** | Om Prakash Gupta, Jai Prakash Gupta |
-| **Orders** | Sent to the shop on WhatsApp from the website |
 
 ## Developer
 
