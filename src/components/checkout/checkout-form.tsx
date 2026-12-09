@@ -18,6 +18,7 @@ import {
   cooldownLeft,
   customerStore,
   orderHistory,
+  buildWhatsAppMessage,
   orderWhatsAppLink,
   rememberOrder,
   sendToSheet,
@@ -34,6 +35,7 @@ import { ArrowRight, Check, Close, Pin, WhatsApp } from "../icons";
 import { QtyStepper } from "../qty-stepper";
 import { Choice, Field, Section, TextArea } from "./fields";
 import { OrderPlaced } from "./order-placed";
+import { isTouchDevice, whatsappOpenLink } from "@/lib/whatsapp-open";
 
 type Errors = Partial<Record<string, string>>;
 type DateChoice = "today" | "tomorrow" | "pick";
@@ -233,10 +235,10 @@ function CheckoutForm({
     if (sending.current) return;
     sending.current = true;
 
-    const url = orderWhatsAppLink(order);
     // Phones open the WhatsApp app in the same tab. A new tab is unreliable in
     // in-app browsers and leaves a blank tab behind. Computers open a new tab.
-    let sameTab = window.matchMedia("(pointer: coarse)").matches;
+    let sameTab = isTouchDevice();
+    const url = sameTab ? whatsappOpenLink(buildWhatsAppMessage(order)) : orderWhatsAppLink(order);
     if (!sameTab) {
       // Must happen inside the click, or popup blockers stop it.
       sameTab = !window.open(url, "_blank");

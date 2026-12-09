@@ -135,7 +135,7 @@ export function formatAddress(c: Customer) {
 
 export function buildWhatsAppMessage(order: Order) {
   const lines = [
-    `🍃 *New order – ${site.name}*`,
+    `*New order – ${site.name}*`,
     `Order ID: *${order.id}*`,
     "",
     `*Name:* ${order.customer.name}`,

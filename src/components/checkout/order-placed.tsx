@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { site } from "@/config/site";
 import {
   buildWhatsAppMessage,
@@ -10,11 +10,26 @@ import {
   type Order,
 } from "@/lib/orders";
 import { formatRange } from "@/lib/products";
+import { isTouchDevice, whatsappOpenLink } from "@/lib/whatsapp-open";
 import { FruitArt } from "../fruit-art";
 import { ArrowRight, Check, Copy, Message, Phone, WhatsApp } from "../icons";
 
+const noop = () => () => {};
+/** On phones: same-tab link that opens the WhatsApp app. On computers: wa.me in a new tab. */
+function useWhatsAppButton(order: Order) {
+  const text = buildWhatsAppMessage(order);
+  const touch = useSyncExternalStore(noop, isTouchDevice, () => false);
+  const href = useSyncExternalStore(
+    noop,
+    () => (isTouchDevice() ? whatsappOpenLink(text) : orderWhatsAppLink(order)),
+    () => orderWhatsAppLink(order),
+  );
+  return { href, target: touch ? undefined : "_blank" };
+}
+
 export function OrderPlaced({ order, onDone }: { order: Order; onDone: () => void }) {
   const [copied, setCopied] = useState(false);
+  const wa = useWhatsAppButton(order);
 
   const copy = async () => {
     try {
@@ -80,8 +95,8 @@ export function OrderPlaced({ order, onDone }: { order: Order; onDone: () => voi
         <p className="text-sm text-ink-soft">WhatsApp didn&rsquo;t open?</p>
         <div className="mt-3 flex flex-wrap justify-center gap-3">
           <a
-            href={orderWhatsAppLink(order)}
-            target="_blank"
+            href={wa.href}
+            target={wa.target}
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1f8f4e] px-6 text-white transition hover:bg-[#177540]"
           >
