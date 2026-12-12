@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { site } from "@/config/site";
@@ -9,6 +8,7 @@ import { formatPrice, formatRange } from "@/lib/products";
 import { DeliveryProgress } from "./delivery-progress";
 import { FruitArt } from "./fruit-art";
 import { ArrowRight, Close } from "./icons";
+import { ProductPhoto } from "./product-photo";
 import { QtyStepper } from "./qty-stepper";
 
 export function CartDrawer() {
@@ -95,18 +95,14 @@ export function CartDrawer() {
                     className="relative size-20 shrink-0 overflow-hidden rounded-2xl"
                     style={{ background: line.product.tint }}
                   >
-                    {line.product.image ? (
-                      <Image
-                        src={line.product.image}
-                        alt=""
-                        fill
-                        sizes="80px"
-                        quality={60}
-                        className="object-cover"
-                      />
-                    ) : (
-                      <FruitArt kind={line.product.fruit} className="absolute inset-0 m-auto w-3/5" />
-                    )}
+                    <ProductPhoto
+                      product={line.product}
+                      sizes="80px"
+                      quality={60}
+                      imgClassName="object-cover"
+                      wrapClassName="absolute inset-0 grid place-items-center"
+                      artClassName="w-3/5"
+                    />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">

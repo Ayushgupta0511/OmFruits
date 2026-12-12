@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { site } from "@/config/site";
@@ -35,6 +34,7 @@ import { ArrowRight, Check, Close, Pin, WhatsApp } from "../icons";
 import { QtyStepper } from "../qty-stepper";
 import { Choice, Field, Section, TextArea } from "./fields";
 import { OrderPlaced } from "./order-placed";
+import { ProductPhoto } from "../product-photo";
 import { isTouchDevice, whatsappOpenLink } from "@/lib/whatsapp-open";
 
 type Errors = Partial<Record<string, string>>;
@@ -399,11 +399,14 @@ function CheckoutForm({
               {lines.map((l) => (
                 <li key={l.key} className="flex items-center gap-4">
                   <div className="relative size-14 shrink-0 overflow-hidden rounded-xl" style={{ background: l.product.tint }}>
-                    {l.product.image ? (
-                      <Image src={l.product.image} alt="" fill sizes="56px" quality={60} className="object-cover" />
-                    ) : (
-                      <FruitArt kind={l.product.fruit} className="absolute inset-0 m-auto w-3/5" />
-                    )}
+                    <ProductPhoto
+                      product={l.product}
+                      sizes="56px"
+                      quality={60}
+                      imgClassName="object-cover"
+                      wrapClassName="absolute inset-0 grid place-items-center"
+                      artClassName="w-3/5"
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate">{l.product.name}</p>

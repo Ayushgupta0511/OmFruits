@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { addToCart, setQty, showToast, useQtyInCart } from "@/lib/cart";
 import { badgeLabel, formatRange, type Product } from "@/lib/products";
 import { useHydrated } from "@/lib/store";
-import { FruitArt } from "./fruit-art";
 import { Leaf, Plus } from "./icons";
+import { ProductPhoto } from "./product-photo";
 import { QtyStepper } from "./qty-stepper";
 
 export function ProductCard({
@@ -38,22 +37,14 @@ export function ProductCard({
         className="relative aspect-[4/5] overflow-hidden rounded-[2rem]"
         style={{ background: product.tint }}
       >
-        {product.image ? (
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes={sizes}
-            className={`object-cover transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-[1.06] ${soldOut ? "grayscale-[0.7]" : ""}`}
-          />
-        ) : (
-          <div className={`absolute inset-0 grid place-items-center ${soldOut ? "grayscale-[0.7]" : ""}`}>
-            <FruitArt
-              kind={product.fruit}
-              className="w-1/2 -rotate-6 transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
-            />
-          </div>
-        )}
+        <ProductPhoto
+          product={product}
+          sizes={sizes}
+          alt={product.name}
+          imgClassName={`object-cover transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-[1.06] ${soldOut ? "grayscale-[0.7]" : ""}`}
+          wrapClassName={`absolute inset-0 grid place-items-center ${soldOut ? "grayscale-[0.7]" : ""}`}
+          artClassName="w-1/2 -rotate-6 transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
+        />
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4">
           <div className="flex flex-col items-start gap-1.5">
             {product.badge && !soldOut && (

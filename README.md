@@ -150,7 +150,7 @@ The menu is a normal Google Sheet published to the web as CSV. The website reads
 - **In_Stock**: `No` shows the fruit as *Out of stock*.
 - **Fresh_Today**: `Yes` adds the *Today's fresh* badge and can feature the fruit on the home page.
 - **Fruit_Name**: text in brackets becomes the handwritten local name, so `Custard Apple (Sitaphal)` shows as *Custard Apple* with *Sitaphal* underneath.
-- **Image_Filename**: the photo in `public/images/fruits/<name>.webp`, for example `custard-apple.jpg`. Known fruits find their photo even if this is left empty. A new photo also needs its name added to `PHOTOS` in `src/lib/catalog-parse.ts`. Fruits without a photo show a drawing.
+- **Image_Filename**: the photo's exact file name in `public/images/fruits/`, for example `guava.jpg`. To add a new photo, upload it to that folder on GitHub (**Add file → Upload files**) and type the same name here. Use letters, numbers, `-` and `_` only (no spaces), and the same capitals as the file. JPG, PNG and WebP work. Known fruits find their built-in photo even if this is empty. If the file is missing or misspelled, the fruit shows a drawing instead of a broken image.
 
 The full current list is in [`docs/fruits-sheet.csv`](docs/fruits-sheet.csv). To load it into the sheet, use **File → Import → Upload → Replace current sheet**.
 - Rows with no name or no readable price are skipped. An empty or broken sheet never empties the shop.

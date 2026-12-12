@@ -5,8 +5,9 @@
 import type { Category, Product } from "./products";
 
 /**
- * Shop photos in /public/images/fruits (as <name>.webp). To add one, drop the
- * WebP file there, add its name here, and put the name in Image_Filename.
+ * Photos that ship with the site, in /public/images/fruits as <name>.webp.
+ * A new photo needs no code change: upload it to that folder and type its
+ * exact file name (for example guava.jpg) in the sheet's Image_Filename.
  */
 const PHOTOS = [
   "apples", "blueberries", "cherries", "chiku", "custard-apple", "green-grapes",
@@ -52,6 +53,22 @@ const EXTRAS: Extra[] = [
   { match: /apple|\bseb\b/, localName: "Seb", benefit: "High in fibre, good for digestion", tint: "#E9A496", fruit: "apple", category: "daily", photo: "apples" },
   { match: /banana|kela/, localName: "Kela", benefit: "Quick energy, high in potassium", tint: "#F2D36B", fruit: "banana", category: "daily" },
 ];
+
+const PHOTO_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}\.(jpe?g|png|webp|avif)$/i;
+
+/**
+ * Image path for the sheet's Image_Filename. Built-in photos are found by name
+ * whatever extension the sheet says (old sheets say .jpg). Any other valid
+ * file name is used as typed, so an uploaded photo works with no code change.
+ * The name must match the uploaded file exactly (the server is case-sensitive).
+ */
+export function photoPath(raw: string, fallback?: string): string | null {
+  const file = raw.trim().replace(/^.*[\\/]/, "");
+  const base = file.replace(/\.[A-Za-z0-9]+$/, "").toLowerCase();
+  if (base && PHOTOS.includes(base)) return `/images/fruits/${base}.webp`;
+  if (PHOTO_FILE.test(file)) return `/images/fruits/${file}`;
+  return fallback ? `/images/fruits/${fallback}.webp` : null;
+}
 
 /** Splits CSV text into rows. Handles quotes, commas inside quotes, CRLF and a BOM. */
 export function parseCsv(text: string): string[][] {
@@ -132,11 +149,7 @@ export function parseCatalog(csv: string): Product[] {
     let id = `f-${slug(name)}`;
     while (seen.has(id)) id += "x";
     seen.add(id);
-    const fileBase = ((iImage >= 0 ? r[iImage] : "") ?? "")
-      .trim()
-      .toLowerCase()
-      .replace(/\.[a-z0-9]+$/, "");
-    const photo = PHOTOS.includes(fileBase) ? fileBase : extra?.photo;
+    const image = photoPath((iImage >= 0 ? r[iImage] : "") ?? "", extra?.photo);
     out.push({
       id,
       name,
@@ -145,7 +158,7 @@ export function parseCatalog(csv: string): Product[] {
       category: extra?.category ?? "daily",
       badge: iFresh >= 0 && isYes(r[iFresh] ?? "") ? "fresh" : null,
       inStock: iStock >= 0 ? !isNo(r[iStock] ?? "") : true,
-      image: photo ? `/images/fruits/${photo}.webp` : null,
+      image,
       fruit: extra?.fruit ?? "leaf",
       tint: extra?.tint ?? "#EADFC6",
       benefit: extra?.benefit ?? "",
