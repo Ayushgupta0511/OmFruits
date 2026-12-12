@@ -4,28 +4,53 @@
  */
 import type { Category, Product } from "./products";
 
-/** Photos that exist in /public/images. Add a name here after adding a photo. */
-const PHOTOS = ["mango", "banana", "apple", "pomegranate"];
+/**
+ * Shop photos in /public/images/fruits (as <name>.webp). To add one, drop the
+ * WebP file there, add its name here, and put the name in Image_Filename.
+ */
+const PHOTOS = [
+  "apples", "blueberries", "cherries", "chiku", "custard-apple", "green-grapes",
+  "kiwi", "mango", "mini-orange", "muskmelon", "nectarine", "papaya", "pears",
+  "persimmon", "pomegranate", "red-grapes", "strawberries",
+];
 
 type Extra = {
   match: RegExp;
+  /** Shown in handwriting under the name when the sheet name has no "(…)". */
   localName: string;
   benefit: string;
   tint: string;
   fruit: Product["fruit"];
   category: Category;
+  /** Photo to use when Image_Filename is empty or unknown. */
+  photo?: string;
 };
 
-/** Looks and small extras for fruits we know. Anything else gets a neutral card. */
+/**
+ * Looks and small extras for fruits we know. First match wins, so the more
+ * specific names (custard apple, green grapes) come before the general ones.
+ * Anything not listed still works and gets a neutral card.
+ */
 const EXTRAS: Extra[] = [
-  { match: /mango|\baam\b/, localName: "Aam", benefit: "Rich in Vitamin A and C", tint: "#F4C45A", fruit: "mango", category: "seasonal" },
+  { match: /custard|sitaphal|sharifa/, localName: "Sitaphal", benefit: "Creamy, sweet and filling", tint: "#D6E3B4", fruit: "custard-apple", category: "seasonal", photo: "custard-apple" },
+  { match: /persimmon|amarphal|japani phal/, localName: "Amarphal", benefit: "Honey-sweet, rich in Vitamin A", tint: "#F6C08F", fruit: "persimmon", category: "exotic", photo: "persimmon" },
+  { match: /nectarine/, localName: "", benefit: "Juicy, smooth-skinned and sweet", tint: "#F5B9A0", fruit: "nectarine", category: "exotic", photo: "nectarine" },
+  { match: /chiku|chikoo|sapota|sapodilla/, localName: "Sapota", benefit: "Naturally sweet, quick energy", tint: "#E3C9A8", fruit: "chiku", category: "daily", photo: "chiku" },
+  { match: /muskmelon|kharbu|cantaloupe/, localName: "Kharbuja", benefit: "Cool and hydrating", tint: "#F7CFA0", fruit: "muskmelon", category: "daily", photo: "muskmelon" },
+  { match: /watermelon|tarbooj|tarbuj/, localName: "Tarbooj", benefit: "Hydrating on a hot day", tint: "#F2A3A3", fruit: "watermelon", category: "seasonal" },
+  { match: /strawberr/, localName: "", benefit: "High in Vitamin C", tint: "#F4B6B8", fruit: "strawberry", category: "seasonal", photo: "strawberries" },
+  { match: /blueberr/, localName: "", benefit: "Rich in antioxidants", tint: "#C9D0EA", fruit: "blueberry", category: "exotic", photo: "blueberries" },
+  { match: /cherr/, localName: "", benefit: "Deep red, sweet and juicy", tint: "#EDB0B8", fruit: "cherry", category: "exotic", photo: "cherries" },
+  { match: /kiwi/, localName: "", benefit: "Loaded with Vitamin C", tint: "#CFE0A4", fruit: "kiwi", category: "exotic", photo: "kiwi" },
+  { match: /orange|santra|mandarin|kinnow|narangi/, localName: "Santra", benefit: "Easy to peel, full of Vitamin C", tint: "#F9D08C", fruit: "orange", category: "daily", photo: "mini-orange" },
+  { match: /\bpears?\b|nashpati|naspati/, localName: "Nashpati", benefit: "Juicy and high in fibre", tint: "#DCE6A8", fruit: "pear", category: "daily", photo: "pears" },
+  { match: /(green|shine|muscat).*grape|grape.*(green|shine|muscat)/, localName: "Angoor", benefit: "Crisp, large and very sweet", tint: "#D9E8AE", fruit: "green-grapes", category: "exotic", photo: "green-grapes" },
+  { match: /grape|angoor/, localName: "Angoor", benefit: "Seedless and sweet, easy to snack on", tint: "#E3BFD0", fruit: "grapes", category: "daily", photo: "red-grapes" },
+  { match: /pomegranate|anar/, localName: "Anar", benefit: "Rich in antioxidants and fibre", tint: "#E5AAA0", fruit: "pomegranate", category: "daily", photo: "pomegranate" },
+  { match: /mango|\baam\b|hapus|alphonso/, localName: "Aam", benefit: "Rich in Vitamin A and C", tint: "#F4C45A", fruit: "mango", category: "seasonal", photo: "mango" },
+  { match: /papaya|papita/, localName: "Papita", benefit: "Good for digestion", tint: "#F8C49A", fruit: "papaya", category: "daily", photo: "papaya" },
+  { match: /apple|\bseb\b/, localName: "Seb", benefit: "High in fibre, good for digestion", tint: "#E9A496", fruit: "apple", category: "daily", photo: "apples" },
   { match: /banana|kela/, localName: "Kela", benefit: "Quick energy, high in potassium", tint: "#F2D36B", fruit: "banana", category: "daily" },
-  { match: /apple|\bseb\b/, localName: "Seb", benefit: "High in fibre, good for digestion", tint: "#E9A496", fruit: "apple", category: "daily" },
-  { match: /pomegranate|anar/, localName: "Anar", benefit: "Packed with antioxidants and iron", tint: "#E5AAA0", fruit: "pomegranate", category: "daily" },
-  { match: /papaya|papita/, localName: "Papita", benefit: "Good for digestion", tint: "#F6C28B", fruit: "leaf", category: "daily" },
-  { match: /grape|angoor/, localName: "Angoor", benefit: "Juicy and naturally sweet", tint: "#D3DF9B", fruit: "leaf", category: "daily" },
-  { match: /chikoo|chiku|sapota/, localName: "Chikoo", benefit: "Naturally sweet, quick energy", tint: "#DDBF98", fruit: "leaf", category: "daily" },
-  { match: /watermelon|tarbooj/, localName: "Tarbooj", benefit: "Hydrating on a hot day", tint: "#F2A3A3", fruit: "watermelon", category: "seasonal" },
 ];
 
 /** Splits CSV text into rows. Handles quotes, commas inside quotes, CRLF and a BOM. */
@@ -84,7 +109,6 @@ export function parseCatalog(csv: string): Product[] {
   if (rows.length < 2) return [];
   const header = rows[0].map((h) => h.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_"));
   const col = (name: string) => header.indexOf(name);
-  const iId = col("fruit_id");
   const iName = col("fruit_name");
   const iUnit = col("unit");
   const iPrice = col("price_range_inr");
@@ -100,25 +124,28 @@ export function parseCatalog(csv: string): Product[] {
     const range = parsePriceRange(r[iPrice] ?? "");
     if (!name || !range) continue;
     const unit = ((iUnit >= 0 ? r[iUnit] : "") ?? "").trim().slice(0, 30) || "1 kg";
-    const key = name.toLowerCase();
-    const extra = EXTRAS.find((e) => e.match.test(key));
-    const rawId = ((iId >= 0 ? r[iId] : "") ?? "").trim();
-    let id = `f-${slug(rawId) || slug(name)}`;
+    // "Custard Apple (Sitaphal)" -> title "Custard Apple", local name "Sitaphal".
+    const paren = name.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+    const title = paren ? paren[1] : name;
+    const extra = EXTRAS.find((e) => e.match.test(name.toLowerCase()));
+    // Ids come from the name, so reordering rows never mixes up baskets.
+    let id = `f-${slug(name)}`;
     while (seen.has(id)) id += "x";
     seen.add(id);
     const fileBase = ((iImage >= 0 ? r[iImage] : "") ?? "")
       .trim()
       .toLowerCase()
       .replace(/\.[a-z0-9]+$/, "");
-    const image = PHOTOS.includes(fileBase) ? `/images/${fileBase}.webp` : null;
+    const photo = PHOTOS.includes(fileBase) ? fileBase : extra?.photo;
     out.push({
       id,
       name,
-      localName: extra?.localName ?? "",
+      title,
+      localName: paren ? paren[2].trim() : (extra?.localName ?? ""),
       category: extra?.category ?? "daily",
       badge: iFresh >= 0 && isYes(r[iFresh] ?? "") ? "fresh" : null,
       inStock: iStock >= 0 ? !isNo(r[iStock] ?? "") : true,
-      image,
+      image: photo ? `/images/fruits/${photo}.webp` : null,
       fruit: extra?.fruit ?? "leaf",
       tint: extra?.tint ?? "#EADFC6",
       benefit: extra?.benefit ?? "",

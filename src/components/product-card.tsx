@@ -78,7 +78,7 @@ export function ProductCard({
 
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-display text-[1.7rem] leading-[1.05]">{product.name}</h3>
+          <h3 className="font-display text-[1.7rem] leading-[1.05]">{product.title}</h3>
           {product.localName && (
             <p className="mt-1 font-hand text-lg text-ink">{product.localName}</p>
           )}

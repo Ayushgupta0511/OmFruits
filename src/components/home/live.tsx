@@ -2,18 +2,23 @@
 import Link from "next/link";
 import { whatsappLink } from "@/config/site";
 import { useProducts } from "@/lib/catalog";
-import { formatRange } from "@/lib/products";
+import { formatRange, type Product } from "@/lib/products";
 import { FruitArt } from "../fruit-art";
 import { WhatsApp } from "../icons";
 import { ProductCard } from "../product-card";
 
+/** In stock first, then "fresh today", then fruit with a photo. Sheet order otherwise. */
+function featured(products: Product[]) {
+  const score = (p: Product) => (p.inStock ? 4 : 0) + (p.badge === "fresh" ? 2 : 0) + (p.image ? 1 : 0);
+  return products
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => score(b.p) - score(a.p) || a.i - b.i)
+    .map(({ p }) => p);
+}
+
 /** Little sticker on the hero: today's fresh pick, straight from the sheet. */
 export function FreshSticker() {
-  const products = useProducts();
-  const pick =
-    products.find((p) => p.badge === "fresh" && p.inStock) ??
-    products.find((p) => p.inStock) ??
-    products[0];
+  const pick = featured(useProducts())[0];
   if (!pick) return null;
   const o = pick.options[0];
   return (
@@ -29,7 +34,7 @@ export function FreshSticker() {
           {pick.badge === "fresh" ? "Fresh today" : "On the shelf"}
         </span>
         <span className="font-display text-lg leading-tight">
-          {pick.name.replace(/\s*\(.*\)/, "")}, {formatRange(o.price, o.priceMax)}
+          {pick.title}, {formatRange(o.price, o.priceMax)}
         </span>
       </span>
     </Link>
@@ -38,7 +43,7 @@ export function FreshSticker() {
 
 /** The first few fruits on the home page, plus the "ask us" card. */
 export function FeaturedGrid() {
-  const products = useProducts().slice(0, 6);
+  const products = featured(useProducts()).slice(0, 6);
   return (
     <div className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((p, i) => (

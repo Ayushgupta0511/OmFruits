@@ -10,7 +10,8 @@ const fallback = parseCatalog(fallbackCsv);
 
 /** Last good copy of the sheet, kept in this browser so repeat visits are instant. */
 const saved = createLocalStore<{ at: number; products: Product[] } | null>(
-  "omf:catalog",
+  // v2: products gained `title` and name-based ids. Old saved copies are ignored.
+  "omf:catalog:v2",
   null,
 );
 

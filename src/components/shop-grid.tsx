@@ -57,7 +57,7 @@ export function ShopGrid() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search mango, seb, kela…"
+              placeholder="Search chiku, sitaphal, kiwi…"
               className="h-11 min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink-soft/70"
             />
             {query && (

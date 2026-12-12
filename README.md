@@ -106,7 +106,7 @@ flowchart LR
 | | |
 | --- | --- |
 | 🍉 **Animated landing page** | Hand-drawn fruit floats across the "Welcome to Om Fruits" hero and follows the pointer on desktop. |
-| 🛒 **Shop** | Filter by Seasonal or Daily, and search in English or Hindi (`seb`, `kela`, `anar`). Sold-out fruit is marked and can't be added. |
+| 🛒 **Shop** | 17 fruits with real photos from the shop. Filter by Seasonal, Daily or Exotic, and search in English or Hindi (`sitaphal`, `anar`, `seb`). Sold-out fruit is marked and can't be added. |
 | 💸 **Honest price ranges** | Fruit prices change with the mandi, so cards show a range such as ₹600–800. The basket shows an estimate, and the final total is confirmed on WhatsApp. |
 | 🚚 **Delivery rules** | ₹200 minimum order, ₹40 delivery, free above ₹500, with a progress bar showing how much more is needed. |
 | 🗓️ **Delivery slots** | Today, tomorrow, or any day in the next week. Morning, afternoon and evening slots inside shop hours. Slots close two hours before they start. |
@@ -143,13 +143,16 @@ The menu is a normal Google Sheet published to the web as CSV. The website reads
 
 | Fruit_ID | Fruit_Name | Unit | Price_Range_INR | In_Stock | Fresh_Today | Image_Filename |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Alphonso Mango | 1 Dozen | 600-800 | Yes | Yes | mango.jpg |
-| 7 | Chikoo | 500 g | 50-70 | No | No | chikoo.jpg |
+| 2 | Custard Apple (Sitaphal) | 1 kg | 300-400 | Yes | No | custard-apple.jpg |
+| 13 | Nectarine | 1 kg | 1600 | Yes | No | nectarine.jpg |
 
 - **Price_Range_INR**: a range like `600-800`, or a single price like `60`. Minimum order and free delivery use the lower number.
 - **In_Stock**: `No` shows the fruit as *Out of stock*.
 - **Fresh_Today**: `Yes` adds the *Today's fresh* badge and can feature the fruit on the home page.
-- **Image_Filename**: shows a photo when `public/images/<name>.webp` exists and the name is listed in `PHOTOS` in `src/lib/catalog-parse.ts`. Otherwise a drawing of the fruit is shown.
+- **Fruit_Name**: text in brackets becomes the handwritten local name, so `Custard Apple (Sitaphal)` shows as *Custard Apple* with *Sitaphal* underneath.
+- **Image_Filename**: the photo in `public/images/fruits/<name>.webp`, for example `custard-apple.jpg`. Known fruits find their photo even if this is left empty. A new photo also needs its name added to `PHOTOS` in `src/lib/catalog-parse.ts`. Fruits without a photo show a drawing.
+
+The full current list is in [`docs/fruits-sheet.csv`](docs/fruits-sheet.csv). To load it into the sheet, use **File → Import → Upload → Replace current sheet**.
 - Rows with no name or no readable price are skipped. An empty or broken sheet never empties the shop.
 
 The CSV link lives in `catalogUrl` in [`src/config/site.ts`](src/config/site.ts).
@@ -206,7 +209,7 @@ See [`.env.example`](.env.example). Turn on **Analytics** in the Vercel project 
 ```text
 ├── docs/screenshots/        Images used in this README
 ├── google-apps-script/      Orders sheet script and setup guide
-├── public/images/           Logo and fruit photos (WebP)
+├── public/images/           Logo, page images, and fruits/ with the shop's photos (WebP)
 └── src/
     ├── app/                 Pages: home, shop, checkout, orders, privacy, 404, SEO files
     ├── components/          Header, footer, basket drawer, product card, shop grid
@@ -226,7 +229,7 @@ Most day-to-day changes need only one of these:
 | Google Maps link | `mapsUrl` in `src/config/site.ts` |
 | Minimum order, delivery fee, free-delivery limit | `src/config/site.ts` |
 | Delivery time slots | `src/config/site.ts` |
-| Photos | `public/images/` (square WebP, under about 150 KB) |
+| Fruit photos | `public/images/fruits/` (4:5 WebP, under about 150 KB) |
 
 
 ## Developer
@@ -236,7 +239,7 @@ Designed and built by **Ayush Gupta**.
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ayush_Gupta-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayush-gupta0511/)
 [![GitHub](https://img.shields.io/badge/GitHub-Ayushgupta0511-181717?logo=github&logoColor=white)](https://github.com/Ayushgupta0511)
 
-The sample fruit photos come from [Unsplash](https://unsplash.com) and will be replaced with photos from the shop.
+Fruit photos are from the shop. The page header and section images come from [Unsplash](https://unsplash.com).
 
 <div align="center">
 <sub>Made with care for the customers of Om Fruits, Vile Parle East 🍃</sub>

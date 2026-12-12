@@ -12,11 +12,13 @@ import kiwiImg from "../../../public/images/kiwi-float.webp";
 /* ---------------- Marquee ---------------- */
 
 const marqueeWords: [string, FruitKind][] = [
-  ["Alphonso", "mango"],
-  ["Kashmiri apple", "apple"],
-  ["Robusta", "banana"],
-  ["Bhagwa anaar", "pomegranate"],
-  ["Dragon fruit", "watermelon"],
+  ["Sitaphal", "custard-apple"],
+  ["Strawberries", "strawberry"],
+  ["Chiku", "chiku"],
+  ["Kiwi", "kiwi"],
+  ["Cherries", "cherry"],
+  ["Anar", "pomegranate"],
+  ["Shine Muscat", "green-grapes"],
   ["Picked at dawn", "leaf"],
 ];
 
@@ -91,7 +93,7 @@ export function FeaturedBasket() {
 const steps = [
   {
     title: "Fill your basket",
-    body: "Choose fruit and pack sizes. Your basket stays saved on your phone, even if you close the page.",
+    body: "Choose your fruit and how many. Your basket stays saved on your phone, even if you close the page.",
     fruit: "orange" as FruitKind,
   },
   {
@@ -102,7 +104,7 @@ const steps = [
   {
     title: "We bring it home",
     body: "We confirm on chat, pack it fresh, and you pay by cash or UPI at your door. No cards, no apps, no fuss.",
-    fruit: "banana" as FruitKind,
+    fruit: "pear" as FruitKind,
   },
 ];
 
@@ -200,7 +202,7 @@ export function Statement() {
 // TODO: replace with real customer reviews.
 const reviews = [
   {
-    quote: "The Alphonsos smelled like my nani's house. Ordered three times in one week, no regrets.",
+    quote: "The mangoes smelled like my nani's house. Ordered three times in one week, no regrets.",
     name: "Priya S.",
     note: "regular since spring",
     tone: "bg-butter",
@@ -214,7 +216,7 @@ const reviews = [
     tilt: "rotate-1 lg:translate-y-10",
   },
   {
-    quote: "Finally, bananas that don't go black in a day. Love that I can just chat if I need something specific.",
+    quote: "The strawberries were sweet all the way through. Love that I can just chat if I need something specific.",
     name: "Neha K.",
     note: "weekly basket",
     tone: "bg-mint",

@@ -15,7 +15,7 @@ import { formatPrice } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Shop fresh fruit",
   description:
-    "Seasonal mangoes, Kashmiri apples, pomegranates, bananas and exotic fruit. Pick your pack size and order on WhatsApp.",
+    "Chiku, sitaphal, strawberries, kiwi, cherries, blueberries and more. Fill your basket and order on WhatsApp.",
 };
 
 export default function ShopPage() {
@@ -30,7 +30,7 @@ export default function ShopPage() {
           The <span className="wonk italic text-mango">Market</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-ink-soft">
-          Everything here came in this morning. Choose a pack size, add it to your basket, and
+          Everything here came in this morning. Add what you like to your basket and
           send the order on WhatsApp. Free delivery above {formatPrice(site.freeDeliveryAbove)}.
         </p>
       </section>

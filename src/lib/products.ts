@@ -6,7 +6,10 @@ export type Badge = "seasonal" | "fresh" | null;
 export type ProductOption = { id: string; label: string; price: number; priceMax: number };
 export type Product = {
   id: string;
+  /** Full name from the sheet, used in the basket and the WhatsApp message. */
   name: string;
+  /** Name without the "(…)" part, shown as the card heading. */
+  title: string;
   localName: string;
   category: Category;
   badge: Badge;
